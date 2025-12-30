@@ -1,0 +1,251 @@
+/* 悬浮控制面板样式 - 白色内容 + 黑色3D按钮 */
+#xxth-floating-panel {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  width: 240px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+  transform: perspective(1000px) rotateX(2deg);
+  transform-style: preserve-3d;
+}
+
+#xxth-floating-panel:hover {
+  transform: perspective(1000px) rotateX(0deg);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.2),
+    0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+#xxth-floating-panel.collapsed {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transform: none;
+  background: linear-gradient(145deg, #3a3a3a, #1a1a1a);
+}
+
+#xxth-floating-panel.collapsed .xxth-panel-header,
+#xxth-floating-panel.collapsed .xxth-panel-status,
+#xxth-floating-panel.collapsed .xxth-panel-task,
+#xxth-floating-panel.collapsed .xxth-panel-chapter,
+#xxth-floating-panel.collapsed .xxth-panel-info,
+#xxth-floating-panel.collapsed .xxth-panel-buttons,
+#xxth-floating-panel.collapsed .xxth-progress-container {
+  display: none;
+}
+
+.xxth-panel-header {
+  padding: 16px 18px;
+  background: linear-gradient(145deg, #3a3a3a, #1a1a1a);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.xxth-panel-status {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+#xxth-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.xxth-panel-task {
+  padding: 10px 16px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  color: #666;
+  background: #fff;
+}
+
+.xxth-panel-chapter {
+  padding: 10px 16px;
+  font-size: 11px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  color: #666;
+  background: #fff;
+}
+
+.xxth-panel-chapter div {
+  margin: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#xxth-current-chapter {
+  color: #333;
+  font-weight: 500;
+}
+
+#xxth-next-chapter {
+  color: #888;
+}
+
+.xxth-panel-info {
+  padding: 12px 16px;
+  font-size: 11px;
+  color: #666;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.xxth-panel-info div {
+  margin: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+}
+
+.xxth-progress-container {
+  position: relative;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  margin: 12px 16px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.xxth-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #555, #333);
+  border-radius: 12px;
+  width: 0%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.xxth-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+.xxth-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: 700;
+  color: #333;
+  z-index: 1;
+}
+
+.xxth-panel-buttons {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.xxth-panel-buttons:last-of-type {
+  padding-top: 0;
+  padding-bottom: 16px;
+}
+
+.xxth-panel-buttons button {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: white;
+  background: #333;
+  transition: background 0.2s;
+}
+
+.xxth-panel-buttons button:hover {
+  background: #444;
+}
+
+.xxth-panel-buttons button:active {
+  background: #222;
+}
+
+#xxth-start,
+#xxth-stop,
+#xxth-chat {
+  background: #333 !important;
+}
+
+#xxth-start:hover,
+#xxth-stop:hover,
+#xxth-chat:hover {
+  background: #444 !important;
+}
+
+.xxth-panel-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.xxth-panel-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#xxth-floating-panel.collapsed .xxth-panel-toggle {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  right: auto;
+  color: #fff;
+  background: transparent;
+}
+
+/* 答案提示样式 */
+.xxth-answer-hint {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

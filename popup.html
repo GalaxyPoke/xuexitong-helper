@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习通助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📚 学习通助手</h1>
+    
+    <div class="section">
+      <h2>🎬 视频设置</h2>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="autoPlay">
+          自动播放视频
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="autoNext">
+          自动切换下一个视频
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="skipAds">
+          跳过广告/弹窗
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          播放速度:
+          <select id="playbackRate">
+            <option value="1">1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛡️ 防检测设置</h2>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="antiDetect">
+          防切屏/失焦检测
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="unlockSpeed">
+          强制解锁倍速
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="simulateMouse">
+          模拟鼠标活动
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="preventPause">
+          阻止自动暂停
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="muteVideo">
+          静音播放
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🤖 AI答题设置</h2>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="autoAnswer">
+          启用AI自动答题
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          AI服务:
+          <select id="aiProvider">
+            <option value="siliconflow">硅基流动</option>
+            <option value="openai">OpenAI</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="custom">自定义API</option>
+          </select>
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          API Key:
+          <input type="password" id="apiKey" placeholder="输入你的API Key">
+        </label>
+      </div>
+      <div class="option" id="customApiUrlContainer" style="display: none;">
+        <label>
+          自定义API地址:
+          <input type="text" id="customApiUrl" placeholder="https://api.example.com/v1/chat/completions">
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚙️ 其他设置</h2>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="autoSubmit">
+          答题后自动提交
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          答题延迟(秒):
+          <input type="number" id="answerDelay" min="1" max="30" value="3">
+        </label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="saveBtn" class="btn primary">保存设置</button>
+      <button id="startBtn" class="btn success">开始运行</button>
+      <button id="stopBtn" class="btn danger">停止运行</button>
+    </div>
+
+    <div class="status">
+      <span id="statusText">状态: 未运行</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
