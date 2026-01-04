@@ -4,11 +4,46 @@
 const DEFAULT_API_KEY = 'sk-zxetjmuhycurblhfeowmgwtwajzpghyvxfxjntqyooglopar';
 const DEFAULT_API_URL = 'https://api.siliconflow.cn/v1/chat/completions';
 
+// 更新使用统计
+async function updateStats(type) {
+  const stats = await chrome.storage.local.get(['apiStats']) || {};
+  const apiStats = stats.apiStats || { textCalls: 0, imageCalls: 0, totalCalls: 0, lastReset: Date.now() };
+  
+  if (type === 'text') apiStats.textCalls++;
+  if (type === 'image') apiStats.imageCalls++;
+  apiStats.totalCalls++;
+  
+  await chrome.storage.local.set({ apiStats });
+}
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'askAI') {
     handleAIRequest(request.question, request.options)
-      .then(answer => sendResponse({ success: true, answer }))
+      .then(answer => {
+        updateStats('text');
+        sendResponse({ success: true, answer });
+      })
       .catch(error => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+  
+  if (request.action === 'getStats') {
+    chrome.storage.local.get(['apiStats']).then(data => {
+      sendResponse({ success: true, stats: data.apiStats || { textCalls: 0, imageCalls: 0, totalCalls: 0 } });
+    });
+    return true;
+  }
+  
+  if (request.action === 'getBalance') {
+    getApiBalance()
+      .then(balance => sendResponse({ success: true, balance }))
+      .catch(error => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+  
+  if (request.action === 'resetStats') {
+    chrome.storage.local.set({ apiStats: { textCalls: 0, imageCalls: 0, totalCalls: 0, lastReset: Date.now() } })
+      .then(() => sendResponse({ success: true }));
     return true;
   }
   
@@ -27,7 +62,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   
   if (request.action === 'askAIWithImage') {
     handleAIWithImage(request.imageData, request.text)
-      .then(answer => sendResponse({ success: true, answer }))
+      .then(answer => {
+        updateStats('image');
+        sendResponse({ success: true, answer });
+      })
       .catch(error => sendResponse({ success: false, error: error.message }));
     return true;
   }
@@ -164,4 +202,29 @@ function buildPrompt(question, options) {
   }
   prompt += '\n请给出正确答案。';
   return prompt;
+}
+
+// 查询硅基流动API余额
+async function getApiBalance() {
+  const settings = await chrome.storage.local.get(['apiKey']);
+  const apiKey = settings.apiKey || DEFAULT_API_KEY;
+  
+  const response = await fetch('https://api.siliconflow.cn/v1/user/info', {
+    method: 'GET',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`
+    }
+  });
+  
+  if (!response.ok) {
+    throw new Error(`查询失败: ${response.status}`);
+  }
+  
+  const data = await response.json();
+  // 返回余额信息
+  return {
+    balance: data.data?.balance || 0,
+    totalBalance: data.data?.totalBalance || 0,
+    chargedBalance: data.data?.chargedBalance || 0
+  };
 }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "学习通助手",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "学习通自动答题、自动播放视频助手",
   "permissions": [
     "storage",
